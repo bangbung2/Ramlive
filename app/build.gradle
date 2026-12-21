@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.ramlive'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.ramlive'
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "1.0.${versionCode}"
+    }
+    signingConfigs { app { storeFile rootProject.file('app.keystore'); storePassword 'ramlive123'; keyAlias 'ramlive'; keyPassword 'ramlive123' } }
+    buildTypes { release {
+        signingConfig signingConfigs.app
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'rules.pro'
+    } }
+    lint { checkReleaseBuilds false }
+}
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}
