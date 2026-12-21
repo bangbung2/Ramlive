@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.view.*;
 import android.widget.*;
 import java.io.*;
+import java.lang.Process;
 import java.util.*;
 import java.util.regex.*;
 import rikka.shizuku.Shizuku;
